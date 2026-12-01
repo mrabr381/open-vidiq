@@ -111,7 +111,7 @@ function renderStats() {
   $("stat-top").textContent = fmtScore(TOP.score);
   $("verify-line").textContent =
     "Computed live in your browser from the 20 videos below: median " +
-    fmtViews(MEDIAN) + " views, " + OUTLIERS.length + " outliers (≥ 2.00×), " +
+    fmtViews(Math.floor(MEDIAN)) + " views, " + OUTLIERS.length + " outliers (≥ 2.00×), " +
     "top outlier " + fmtScore(TOP.score) + " — the same numbers as the " +
     "Python report (sample_output/outliers.csv).";
 }
@@ -127,7 +127,7 @@ function renderChart() {
   const medianLine = document.createElement("div");
   medianLine.className = "median-line";
   medianLine.style.bottom = "calc(" + medianPct.toFixed(2) + "% + 28px)";
-  medianLine.title = "Channel median: " + fmtViews(MEDIAN) + " views";
+  medianLine.title = "Channel median: " + fmtViews(Math.floor(MEDIAN)) + " views";
   const medianLabel = document.createElement("span");
   medianLabel.className = "median-label";
   medianLabel.textContent = "median " + fmtViews(Math.floor(MEDIAN));
