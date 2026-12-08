@@ -97,6 +97,22 @@
   @media (max-width: 560px) {
     .bar-rank { display: none; }
     h1 { font-size: 1.4rem; }
+    /* keep the key columns reachable on phones: tighter cells, narrower
+       title column, and a fade on the right edge so the table's internal
+       scroll reads as intentional instead of cut off */
+    .table-wrap {
+      background:
+        linear-gradient(to right, var(--card) 30%, rgba(255,255,255,0)),
+        linear-gradient(to right, rgba(255,255,255,0), var(--card) 70%) 100% 0,
+        radial-gradient(farthest-side at 0 50%, rgba(26,26,46,.18), rgba(26,26,46,0)),
+        radial-gradient(farthest-side at 100% 50%, rgba(26,26,46,.18), rgba(26,26,46,0)) 100% 0;
+      background-repeat: no-repeat;
+      background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+      background-attachment: local, local, scroll, scroll;
+    }
+    table { font-size: .82rem; }
+    th, td { padding: 7px 5px; }
+    td:nth-child(2) { min-width: 150px; }
   }
 </style>
 </head>
